@@ -1,0 +1,441 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: radial-gradient(
+        ellipse at top,
+        #302453,
+        #101426 65%
+    );
+    color: #f5f3ff;
+    font: 16px system-ui, sans-serif;
+    min-height: 100vh;
+    min-height: 100dvh;
+}
+
+main {
+    width: 100%;
+    max-width: 760px;
+    margin: auto;
+    padding: 24px 16px;
+}
+
+h1 {
+    font-size: clamp(30px, 7vw, 48px);
+    margin: 12px 0;
+    color: #c4b5fd;
+}
+
+h2 {
+    margin: 8px 0;
+}
+
+p {
+    line-height: 1.55;
+    color: #c5c9de;
+}
+
+.top,
+.row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.card {
+    background: #20263e;
+    border: 1px solid #3c4260;
+    border-radius: 20px;
+    padding: 20px;
+    margin: 14px 0;
+    box-shadow: 0 8px 24px #0003;
+    min-width: 0;
+}
+
+.world {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.world .emoji {
+    font-size: 42px;
+    flex-shrink: 0;
+}
+
+.world div:nth-child(2) {
+    flex: 1;
+    min-width: 0;
+}
+
+button {
+    font: inherit;
+    font-weight: 700;
+    border: 0;
+    border-radius: 12px;
+    padding: 13px 18px;
+    background: #a78bfa;
+    color: #16112b;
+    cursor: pointer;
+    min-height: 44px;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+}
+
+@media (hover: hover) {
+    button:hover {
+        filter: brightness(1.12);
+    }
+}
+
+button:active:not(:disabled) {
+    transform: scale(0.98);
+}
+
+button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+button:focus-visible {
+    outline: 2px solid #c4b5fd;
+    outline-offset: 3px;
+}
+
+button[hidden] {
+    display: none;
+}
+
+.secondary {
+    background: #343b57;
+    color: white;
+}
+
+.full {
+    width: 100%;
+    margin-top: 10px;
+}
+
+.enemy {
+    text-align: center;
+    font-size: 90px;
+    animation: float 2s ease-in-out infinite;
+}
+
+.bar {
+    height: 12px;
+    border-radius: 20px;
+    background: #41445a;
+    overflow: hidden;
+}
+
+.bar i {
+    display: block;
+    height: 100%;
+    background: #fb7185;
+    transition: width 0.35s;
+}
+
+.question {
+    text-align: center;
+    font-size: clamp(20px, 4.5vw, 34px);
+    padding: 22px 0;
+    overflow-wrap: anywhere;
+    line-height: 1.7;
+}
+
+.question sup {
+    font-size: 0.65em;
+}
+
+.answers {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    font-size: 24px;
+    margin-bottom: 12px;
+}
+
+.answers span {
+    display: inline-flex;
+    align-items: flex-start;
+    white-space: nowrap;
+}
+
+.answers sup {
+    margin-left: 3px;
+}
+
+.answers input {
+    width: 75px;
+}
+
+input {
+    background: #11162a;
+    color: white;
+    border: 1px solid #7779a2;
+    border-radius: 10px;
+    padding: 12px;
+    font: inherit;
+    font-size: 18px;
+    text-align: center;
+    max-width: 100%;
+    min-height: 44px;
+}
+
+input:focus {
+    outline: 2px solid #a78bfa;
+}
+
+.numeric {
+    width: 160px !important;
+}
+
+.good {
+    color: #86efac;
+}
+
+.bad {
+    color: #fda4af;
+}
+
+.muted {
+    color: #aab2d0;
+    font-size: 14px;
+}
+
+.xp {
+    color: #fde047;
+    font-weight: bold;
+}
+
+.center {
+    text-align: center;
+}
+
+.feedback {
+    min-height: 30px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+    margin-top: 10px;
+}
+
+.hit {
+    animation: hit 0.35s;
+}
+
+/* ==============================
+   ANIMATIONS
+   ============================== */
+
+@keyframes float {
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+@keyframes hit {
+    25% {
+        transform: translateX(-10px);
+    }
+
+    75% {
+        transform: translateX(10px);
+    }
+}
+
+/* ==============================
+   TABLETS
+   ============================== */
+
+@media (min-width: 481px) and (max-width: 1024px) {
+
+    main {
+        padding: 24px 20px;
+    }
+
+    .card {
+        padding: 22px;
+    }
+
+    button {
+        min-height: 48px;
+    }
+
+    .question {
+        font-size: clamp(24px, 4vw, 34px);
+    }
+
+    .answers input {
+        width: 70px;
+    }
+}
+
+/* ==============================
+   PHONES
+   ============================== */
+
+@media (max-width: 480px) {
+
+    main {
+        padding: 12px;
+    }
+
+    h1 {
+        font-size: 30px;
+    }
+
+    h2 {
+        font-size: 20px;
+    }
+
+    p {
+        font-size: 15px;
+    }
+
+    .card {
+        padding: 14px;
+        margin: 12px 0;
+        border-radius: 16px;
+    }
+
+    .world {
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    .world h2 {
+        font-size: 18px;
+    }
+
+    .world .emoji {
+        font-size: 32px;
+    }
+
+    .world button {
+        width: 100%;
+    }
+
+    .enemy {
+        font-size: 70px;
+    }
+
+    .question {
+        font-size: 22px;
+        padding: 16px 0;
+    }
+
+    .answers {
+        font-size: 22px;
+        gap: 8px;
+    }
+
+    .answers input {
+        width: 48px;
+        padding: 8px;
+        font-size: 16px;
+    }
+
+    .numeric {
+        width: 140px !important;
+    }
+
+    button {
+        min-height: 48px;
+        padding: 12px 14px;
+        font-size: 15px;
+    }
+
+    .muted {
+        font-size: 12px;
+    }
+
+    .top,
+    .row {
+        gap: 8px;
+    }
+
+    .feedback {
+        font-size: 14px;
+    }
+}
+
+/* ==============================
+   EXTRA SMALL PHONES
+   ============================== */
+
+@media (max-width: 360px) {
+
+    main {
+        padding: 8px;
+    }
+
+    .card {
+        padding: 12px;
+    }
+
+    h1 {
+        font-size: 26px;
+    }
+
+    .question {
+        font-size: 20px;
+    }
+
+    .answers {
+        font-size: 20px;
+        gap: 6px;
+    }
+
+    .answers input {
+        width: 42px;
+        padding: 6px;
+    }
+
+    .enemy {
+        font-size: 60px;
+    }
+}
+
+/* ==============================
+   LANDSCAPE PHONES
+   ============================== */
+
+@media (max-height: 500px) and (orientation: landscape) {
+
+    main {
+        padding: 10px 16px;
+    }
+
+    .enemy {
+        font-size: 55px;
+    }
+
+    .card {
+        padding: 12px;
+        margin: 8px 0;
+    }
+
+    .question {
+        padding: 10px 0;
+    }
+}
+
+/* ==============================
+   ACCESSIBILITY
+   ============================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    * {
+        animation: none !important;
+        transition: none !important;
+    }
+}
